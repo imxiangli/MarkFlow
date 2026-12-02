@@ -1,6 +1,7 @@
 appId: com.markflow.app
 productName: MarkFlow
 copyright: Copyright © 2026 MarkFlow
+extends: ./build/file-associations.cjs
 directories:
   buildResources: build
   output: release/${version}
@@ -12,23 +13,6 @@ files:
 npmRebuild: false
 asar: true
 
-# Registers MarkFlow as an "Open With" handler for Markdown files
-# (Windows registry / ProgID, Linux .desktop MimeType, macOS CFBundleDocumentTypes).
-fileAssociations:
-  - ext: [md, markdown, mdown, mkd, mkdn, mdwn, mdtxt, mdtext]
-    name: Markdown
-    description: Markdown Document
-    mimeType: text/markdown
-    role: Editor
-    rank: Default
-    icon: icon
-  - ext: [mdx, rmd, qmd]
-    name: Markdown Variant
-    description: Markdown Document
-    role: Editor
-    rank: Alternate
-    icon: icon
-
 mac:
   artifactName: ${productName}-${version}-mac-${arch}.${ext}
   category: public.app-category.productivity
@@ -39,33 +23,6 @@ mac:
     - target: zip
       arch: [arm64, x64]
   darkModeSupport: true
-  extendInfo:
-    # macOS: merged with the entries generated from fileAssociations above.
-    # Adds a UTI-based Markdown claim and lets folders be dropped on the Dock icon.
-    CFBundleDocumentTypes:
-      - CFBundleTypeName: Markdown Document
-        CFBundleTypeRole: Editor
-        LSHandlerRank: Default
-        CFBundleTypeIconFile: icon.icns
-        LSItemContentTypes: [net.daringfireball.markdown]
-      # Any text / source file: listed under "Open With", never made the default.
-      - CFBundleTypeName: Text Document
-        CFBundleTypeRole: Editor
-        LSHandlerRank: Alternate
-        LSItemContentTypes: [public.text, public.source-code, public.script, public.json, public.xml, public.yaml]
-      - CFBundleTypeName: Folder
-        CFBundleTypeRole: Viewer
-        LSHandlerRank: Alternate
-        LSItemContentTypes: [public.folder]
-    UTImportedTypeDeclarations:
-      - UTTypeIdentifier: net.daringfireball.markdown
-        UTTypeDescription: Markdown Document
-        UTTypeConformsTo: [public.plain-text]
-        UTTypeIconFile: icon.icns
-        UTTypeReferenceURL: https://daringfireball.net/projects/markdown/
-        UTTypeTagSpecification:
-          public.filename-extension: [md, markdown, mdown, mkd, mkdn, mdwn]
-          public.mime-type: [text/markdown, text/x-markdown]
 dmg:
   writeUpdateInfo: false
 
@@ -85,7 +42,7 @@ nsis:
   createStartMenuShortcut: true
   shortcutName: MarkFlow
   artifactName: ${productName}-Setup-${version}-${arch}.${ext}
-  # Adds "Open with MarkFlow" to the folder and file context menus in Explorer.
+  # Registers a candidate for Windows Default Apps and adds Explorer context menus.
   include: build/installer.nsh
 
 linux:
@@ -95,21 +52,6 @@ linux:
   maintainer: MarkFlow
   synopsis: Markdown reader & editor
   description: A cross-platform Markdown reader and editor with folder workspace, live preview, math and diagrams.
-  # Markdown first; the rest only make MarkFlow available in "Open With" for text and code files.
-  mimeTypes:
-    [
-      text/markdown,
-      text/x-markdown,
-      text/plain,
-      application/json,
-      application/xml,
-      application/x-yaml,
-      text/x-python,
-      text/x-shellscript,
-      application/javascript,
-      text/css,
-      text/csv
-    ]
   target:
     - AppImage
     - deb

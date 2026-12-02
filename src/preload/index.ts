@@ -73,7 +73,9 @@ const api: MarkFlowAPI = {
 
   exportPDF: (defaultPath) => ipcRenderer.invoke('mf:export-pdf', defaultPath),
   print: () => ipcRenderer.invoke('mf:print'),
-  setDefaultApp: () => ipcRenderer.invoke('mf:set-default-app'),
+  getDefaultEditor: () => ipcRenderer.invoke('mf:get-default-editor'),
+  setDefaultEditor: (enabled) => ipcRenderer.invoke('mf:set-default-editor', enabled),
+  openDefaultAppsSettings: () => ipcRenderer.invoke('mf:open-default-apps-settings'),
 
   writeBackup: (entry) => ipcRenderer.invoke('mf:backup-write', entry),
   deleteBackups: (ids) => ipcRenderer.invoke('mf:backup-delete', ids),

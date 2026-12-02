@@ -5,7 +5,7 @@ import { dirname, extname, join, basename } from 'node:path'
 import { ASSET_SCHEME, ENCODING_LABELS, MARKDOWN_EXTENSIONS, isBinaryFile } from '@shared/constants'
 import type { FileData, LineEnding, MessageBoxOptions, ScanOptions, SearchOptions, SessionState, Settings, TextEncoding, WriteOptions } from '@shared/types'
 import { claimStartupBackups, deleteBackups, stashBackups, writeBackup } from './backups'
-import { setAsDefaultMarkdownApp } from './default-app'
+import { getDefaultEditor, openDefaultAppsSettings, setDefaultEditor } from './default-app'
 import { mt, systemLocale } from './locale'
 import { appVersion, updater } from './updater'
 import { buildMenu } from './menu'
@@ -416,7 +416,12 @@ export function registerIpc(): void {
       })
   )
 
-  ipcMain.handle('mf:set-default-app', () => setAsDefaultMarkdownApp())
+  ipcMain.handle('mf:get-default-editor', () => getDefaultEditor())
+  ipcMain.handle('mf:set-default-editor', (_e, enabled: unknown) => {
+    if (typeof enabled !== 'boolean') throw new TypeError('Expected a boolean')
+    return setDefaultEditor(enabled)
+  })
+  ipcMain.handle('mf:open-default-apps-settings', () => openDefaultAppsSettings())
 
   /* ---------------- crash recovery ---------------- */
   ipcMain.handle('mf:backup-write', (_e, entry) => writeBackup(entry))

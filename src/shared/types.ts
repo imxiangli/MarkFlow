@@ -7,6 +7,11 @@ export type ThemeSetting = 'system' | 'light' | 'dark'
 export type LanguageSetting = 'auto' | 'zh-CN' | 'en'
 export type PreviewWidth = 'narrow' | 'medium' | 'wide' | 'full'
 
+export interface DefaultEditorState {
+  selected: number
+  total: number
+}
+
 export interface Settings {
   language: LanguageSetting
   theme: ThemeSetting
@@ -248,7 +253,6 @@ export type MenuCommand =
   | 'select-all'
   | 'undo'
   | 'redo'
-  | 'set-default-app'
   | 'search-in-folder'
   | 'toggle-sidebar'
   | 'show-files'
@@ -422,7 +426,9 @@ export interface MarkFlowAPI {
 
   exportPDF(defaultPath: string): Promise<string | null>
   print(): Promise<boolean>
-  setDefaultApp(): Promise<{ ok: boolean; message?: string; action?: 'windows-settings' }>
+  getDefaultEditor(): Promise<DefaultEditorState>
+  setDefaultEditor(enabled: boolean): Promise<DefaultEditorState>
+  openDefaultAppsSettings(): Promise<void>
 
   writeBackup(entry: BackupEntry): Promise<void>
   deleteBackups(ids: string[]): Promise<void>

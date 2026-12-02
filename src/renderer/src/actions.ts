@@ -1003,12 +1003,6 @@ export function searchInFolderFor(text: string): void {
   toggleSidebar('search')
 }
 
-export async function setDefaultApp(): Promise<void> {
-  const r = await api.setDefaultApp()
-  if (r.ok) toast(r.action === 'windows-settings' ? t('toast.defaultAppWindows') : t('toast.defaultAppSet'), 'success', 5000)
-  else toast(t('toast.defaultAppFailed', { msg: r.message ?? '' }), 'error', 6000)
-}
-
 /* ------------------------------------------------------------------ */
 /* Session                                                             */
 /* ------------------------------------------------------------------ */
@@ -1456,8 +1450,6 @@ export function runMenuCommand(cmd: MenuCommand): void {
       return api.clearRecent()
     case 'markdown-guide':
       return openGuide()
-    case 'set-default-app':
-      return void setDefaultApp()
     case 'check-updates':
       setState({ settingsOpen: true, settingsSection: 'update' })
       return void api.checkForUpdates()

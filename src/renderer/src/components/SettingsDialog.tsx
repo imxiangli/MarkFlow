@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import type { Settings } from '@shared/types'
-import { setDefaultApp, updateSettings } from '@/actions'
+import { updateSettings } from '@/actions'
 import { useT } from '@/lib/i18n'
 import { setState, useStore } from '@/store'
+import { FileAssociationSettings } from './FileAssociationSettings'
 import { UpdatePanel } from './UpdatePanel'
 
 type Section = 'general' | 'editor' | 'preview' | 'files' | 'update' | 'advanced'
@@ -76,7 +77,6 @@ function Select<K extends keyof Settings>({ k, options }: { k: K; options: { val
 export function SettingsDialog() {
   const t = useT()
   const open = useStore((s) => s.settingsOpen)
-  const isPackaged = useStore((s) => s.isPackaged)
   const requested = useStore((s) => s.settingsSection) as Section | null
   const [section, setSection] = useState<Section>('general')
 
@@ -155,12 +155,7 @@ export function SettingsDialog() {
               </Row>
               <Toggle k="restoreSession" label={t('settings.restoreSession')} />
               <Toggle k="openParentFolder" label={t('settings.openParentFolder')} />
-              <h3>{t('settings.fileAssociation')}</h3>
-              <p className="setting-desc">{t('settings.fileAssociationDesc')}</p>
-              <button className="btn" disabled={!isPackaged} onClick={() => void setDefaultApp()}>
-                {t('settings.setDefault')}
-              </button>
-              {!isPackaged && <p className="setting-desc">{t('settings.setDefaultDev')}</p>}
+              <FileAssociationSettings />
             </>
           )}
           {section === 'editor' && (

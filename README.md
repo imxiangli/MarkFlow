@@ -59,11 +59,13 @@
 
 | 平台 | 注册内容 |
 | --- | --- |
-| macOS | `CFBundleDocumentTypes` 声明 `net.daringfireball.markdown` 及 `.md/.markdown/.mdown/.mkd/.mdx…`；另以 `Alternate` 级别声明 `public.text` / `public.source-code` 等，所有文本和代码文件的“打开方式”里都能看到 MarkFlow，但不会成为它们的默认应用；可把文件夹拖到 Dock 图标上打开 |
-| Windows | NSIS 安装程序注册 Markdown 的 ProgID 与“打开方式”，并在文件夹和文件的右键菜单添加 “Open with MarkFlow” |
-| Linux | `.desktop` 文件声明 `MimeType=text/markdown;text/x-markdown;text/plain;application/json;…`（deb 安装后生效） |
+| macOS | 在「设置 → 通用 → 文件关联」勾选默认编辑器。取消勾选会恢复先前的应用。若先前的应用不可用，则使用文本编辑（TextEdit）。可把文件夹拖到 Dock 图标上打开 |
+| Windows | 通过 NSIS 安装后，在「设置 → 通用 → 文件关联」进入系统“默认应用”页面，按文件类型选择 MarkFlow 或其他编辑器。文件和文件夹的右键菜单也提供 “Open with MarkFlow” |
+| Linux | 安装 deb 或将 AppImage 集成到桌面系统后，可在「设置 → 通用 → 文件关联」勾选或取消默认编辑器。设置写入当前用户的 MIME 首选项 |
 
-在「设置 → 通用 → 文件关联」中可一键设为默认 Markdown 应用（macOS 直接设置；Windows 会打开系统“默认应用”页面；Linux 调用 `xdg-mime`）。
+支持的类型包括 Markdown、纯文本、日志、CSV、JSON、YAML、TOML、XML、HTML、CSS，以及 JavaScript、Python、Go、Rust、Java、C/C++、Shell 等常见源代码。具体类型由各系统的文件关联机制决定。
+
+系统注册随新版安装包更新。通过应用内增量更新升级的用户可安装完整新版以注册新增类型。
 
 应用为单实例：再次双击文件会在已打开的窗口中以新标签打开；打开另一个文件夹会新开窗口。
 
