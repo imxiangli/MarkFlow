@@ -142,14 +142,22 @@ npm run update:keygen      # 生成签名密钥：公钥写入 src/main/update-p
 
 把 `keys/update-private.pem` 的全部内容添加为仓库密钥 `MARKFLOW_UPDATE_KEY`（GitHub → Settings → Secrets and variables → Actions）。
 
-每次发版：
+每次发版，在 main 分支、工作区干净时执行一条命令（用 `pnpm` 或 `npm run` 都行）：
 
 ```bash
-npm version 1.0.1 --no-git-tag-version      # 修改 package.json 中的版本号
-git commit -am "Release 1.0.1"
-git tag -a v1.0.1 -m "修复了……"              # 标签说明会作为更新说明显示在应用里
-git push origin main v1.0.1
+pnpm release                  # 修订号 +1：1.1.0 → 1.1.1
+pnpm release minor            # 次版本 +1：1.1.0 → 1.2.0（major 同理）
+pnpm release 1.3.0            # 指定版本号
+pnpm release -m "- 新增……\n- 修复……"   # 指定更新说明（会显示在应用的「更新说明」里）
+pnpm release --dry-run        # 只检查并显示将要做的事，不改任何东西
+npm run release -- --dry-run  # 用 npm 时选项前要加 --
 ```
+
+脚本 [scripts/release.mjs](scripts/release.mjs) 会依次：检查（在 main、工作区干净、没落后于 origin、版本号合法且没发布过、自上个版本以来有新提交）→ 显示版本号和更新说明并等你确认（`-y` 跳过）→ 类型检查、全部单元测试、构建 → 修改 `package.json` / `package-lock.json` 的版本号并提交 `Release x.y.z` → 打带更新说明的标签 → 把提交和标签一起推送 → 等待 CI 构建发布，再按应用读取的方式校验线上的更新，并告诉你已安装的上一个版本需要下载多少。任何一步失败都会停下并说明仓库有没有被改动；推送失败时会自动撤销本地的版本提交和标签。
+
+更新说明不指定时，用自上个版本以来的提交标题生成；`-e` 可以在编辑器里修改，`-F <文件>` 从文件读取。其他选项：`--skip-checks` 跳过检查，`--no-watch` 推送后不等待 CI，`pnpm release --watch v1.2.0` 只等待并校验已推送的版本，`--help` 查看全部说明。等待 CI 时会请求 GitHub API，匿名每小时 60 次，设置环境变量 `GITHUB_TOKEN` 可以放宽。
+
+> 项目的依赖由 npm 管理。pnpm 12 默认会在运行脚本前先 `pnpm install`，把 `node_modules` 改成 pnpm 的结构，所以仓库里的 [pnpm-workspace.yaml](pnpm-workspace.yaml) 用 `verifyDepsBeforeRun: false` 关掉了它，`pnpm release` 只是运行脚本。安装依赖请继续用 `npm ci`。
 
 推送标签后，[.github/workflows/build.yml](.github/workflows/build.yml) 会在三个平台上构建安装包，然后在 `release` 任务里：
 

@@ -1,0 +1,4 @@
+# 本项目用 npm 管理依赖（package-lock.json）。pnpm 12 默认会在运行任何脚本前先执行
+# `pnpm install` 来校验依赖，把 node_modules 改成 pnpm 的目录结构。关掉它，
+# 这样 `pnpm release` 之类的命令只是运行 package.json 里的脚本，不碰依赖。
+verifyDepsBeforeRun: false
