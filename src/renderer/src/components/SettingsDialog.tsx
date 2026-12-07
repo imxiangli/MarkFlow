@@ -143,6 +143,15 @@ export function SettingsDialog() {
                   ]}
                 />
               </Row>
+              <Row label={t('settings.tabBarPosition')}>
+                <Select
+                  k="tabBarPosition"
+                  options={[
+                    { value: 'below', label: t('settings.tabBarPosition.below') },
+                    { value: 'inline', label: t('settings.tabBarPosition.inline') }
+                  ]}
+                />
+              </Row>
               <Row label={t('settings.viewMode')}>
                 <Select
                   k="viewMode"

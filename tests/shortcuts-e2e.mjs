@@ -411,7 +411,9 @@ try {
   console.log('▶ focus mode')
   await press('view-edit')
   await menu('focus-mode')
-  check(await waitFor(() => !!document.querySelector('.app.focus-mode') && !document.querySelector('.titlebar')?.offsetHeight), 'focus mode hides the chrome')
+  const chromeHidden = await waitFor(() => !!document.querySelector('.app.focus-mode') &&
+    !document.querySelector('.titlebar')?.offsetHeight && !document.querySelector('.tabbar')?.offsetHeight)
+  check(chromeHidden, 'focus mode hides the title bar and tabs')
   const full = await app.evaluate(async ({ BrowserWindow }) => {
     const win = BrowserWindow.getAllWindows()[0]
     for (let i = 0; i < 40 && !win.isFullScreen(); i++) await new Promise((r) => setTimeout(r, 100))

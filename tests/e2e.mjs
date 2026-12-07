@@ -305,6 +305,20 @@ async function main() {
   await send('settings')
   await page.waitForSelector('.modal.settings')
   await shot('14-settings')
+  const tabPosition = page.getByLabel(/标签页位置|Tab bar position/)
+  const activeTab = await page.textContent('.tab.active .tab-name')
+  check(await tabPosition.inputValue() === 'below' && await page.locator('.titlebar + .tabbar').count() === 1, 'tabs are below the title bar by default')
+  await tabPosition.selectOption('inline')
+  await page.waitForSelector('.titlebar > .tabbar')
+  check(await page.textContent('.titlebar .tab.active .tab-name') === activeTab, 'switching to compact tabs preserves the active tab')
+  if (process.platform === 'darwin') {
+    const canDrag = await page.locator('.titlebar-drag-region').evaluate((region) =>
+      region.getBoundingClientRect().width >= 40 && getComputedStyle(region).getPropertyValue('-webkit-app-region') === 'drag'
+    )
+    check(canDrag, 'compact tabs leave room for dragging the macOS title bar')
+  }
+  await tabPosition.selectOption('below')
+  await page.waitForSelector('.titlebar + .tabbar')
   await page.keyboard.press('Escape')
   await send('markdown-guide')
   await page.waitForTimeout(300)

@@ -95,7 +95,7 @@ function TabItem({ tab, active, onDragStart, onDrop }: { tab: Tab; active: boole
   )
 }
 
-function TabBar() {
+function TabBar({ separate = false }: { separate?: boolean }) {
   const tabs = useStore((s) => s.tabs)
   const activeId = useStore((s) => s.activeId)
   const dragId = useRef<string | null>(null)
@@ -115,7 +115,7 @@ function TabBar() {
 
   return (
     <div
-      className="tabbar"
+      className={`tabbar${separate ? ' separate' : ''}`}
       ref={ref}
       onWheel={(e) => {
         if (ref.current && Math.abs(e.deltaY) > Math.abs(e.deltaX)) ref.current.scrollLeft += e.deltaY
@@ -172,20 +172,25 @@ export function TitleBar() {
   const t = useT()
   const platform = useStore((s) => s.platform)
   const sidebarVisible = useStore((s) => s.sidebarVisible)
+  const inlineTabs = useStore((s) => s.settings.tabBarPosition === 'inline')
   return (
-    <header className={`titlebar${platform === 'darwin' ? ' mac' : ''}`}>
-      <button
-        className={`icon-btn${sidebarVisible ? ' on' : ''}`}
-        title={t('view.toggleSidebar')}
-        onClick={() => toggleSidebar()}
-      >
-        <PanelLeft size={16} />
-      </button>
-      <TabBar />
-      <ViewSwitch />
-      <button className="icon-btn" title={t('view.settings')} onClick={() => setState({ settingsOpen: true })}>
-        <Settings size={16} />
-      </button>
-    </header>
+    <>
+      <header className={`titlebar${platform === 'darwin' ? ' mac' : ''}`}>
+        <button
+          className={`icon-btn${sidebarVisible ? ' on' : ''}`}
+          title={t('view.toggleSidebar')}
+          onClick={() => toggleSidebar()}
+        >
+          <PanelLeft size={16} />
+        </button>
+        {inlineTabs && <TabBar />}
+        {platform === 'darwin' && <div className="titlebar-drag-region" />}
+        <ViewSwitch />
+        <button className="icon-btn" title={t('view.settings')} onClick={() => setState({ settingsOpen: true })}>
+          <Settings size={16} />
+        </button>
+      </header>
+      {!inlineTabs && <TabBar separate />}
+    </>
   )
 }

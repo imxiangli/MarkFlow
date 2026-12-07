@@ -76,13 +76,17 @@ textarea {
 
 .titlebar.mac {
   padding-left: 80px;
+}
+
+.titlebar-drag-region {
+  flex: 1;
+  align-self: stretch;
   -webkit-app-region: drag;
 }
 
-.titlebar.mac button,
-.titlebar.mac .tab,
-.titlebar.mac .view-switch {
-  -webkit-app-region: no-drag;
+/* Keep a window drag target even when the tabs fill the compact title bar. */
+.tabbar + .titlebar-drag-region {
+  flex: 0 0 44px;
 }
 
 .icon-btn {
@@ -120,6 +124,13 @@ textarea {
 }
 .tabbar::-webkit-scrollbar {
   display: none;
+}
+.tabbar.separate {
+  flex: none;
+  height: 40px;
+  padding-inline: 8px;
+  background: var(--titlebar-bg);
+  border-bottom: 1px solid var(--border);
 }
 
 .tab {
@@ -240,6 +251,7 @@ textarea {
 
 .view-switch {
   display: flex;
+  margin-left: auto;
   padding: 2px;
   border-radius: 8px;
   background: var(--hover);
@@ -1665,6 +1677,7 @@ body.resizing .sidebar-resizer {
     background: #fff !important;
   }
   .titlebar,
+  .tabbar.separate,
   .sidebar-wrap,
   .sidebar-resizer,
   .statusbar,
@@ -1973,6 +1986,7 @@ body.resizing .sidebar-resizer {
 
 /* ---- Focus mode (Sublime's distraction free mode) ---- */
 .app.focus-mode .titlebar,
+.app.focus-mode .tabbar.separate,
 .app.focus-mode .statusbar,
 .app.focus-mode .editor-toolbar,
 .app.focus-mode .sidebar-resizer {

@@ -3,6 +3,7 @@ import type { UpdateState } from './update'
 export type Platform = 'darwin' | 'win32' | 'linux' | 'freebsd' | 'openbsd' | 'netbsd' | 'sunos' | 'aix' | 'android' | 'haiku' | 'cygwin'
 
 export type ViewMode = 'preview' | 'edit' | 'split'
+export type TabBarPosition = 'below' | 'inline'
 export type ThemeSetting = 'system' | 'light' | 'dark'
 export type LanguageSetting = 'auto' | 'zh-CN' | 'en'
 export type PreviewWidth = 'narrow' | 'medium' | 'wide' | 'full'
@@ -15,6 +16,7 @@ export interface DefaultEditorState {
 export interface Settings {
   language: LanguageSetting
   theme: ThemeSetting
+  tabBarPosition: TabBarPosition
   viewMode: ViewMode
   editorFontSize: number
   editorFontFamily: string
@@ -44,6 +46,7 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
   language: 'auto',
   theme: 'system',
+  tabBarPosition: 'below',
   viewMode: 'preview',
   editorFontSize: 14,
   editorFontFamily: '',
