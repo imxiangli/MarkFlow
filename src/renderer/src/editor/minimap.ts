@@ -411,11 +411,11 @@ const minimapTheme = EditorView.baseTheme({
     position: 'absolute',
     left: '0',
     right: '0',
-    backgroundColor: 'var(--minimap-slider, rgba(128, 128, 128, 0.14))',
+    backgroundColor: 'var(--minimap-slider)',
     transition: 'background-color 0.12s'
   },
   '.cm-minimap:hover .cm-minimap-slider, .cm-minimap-dragging .cm-minimap-slider': {
-    backgroundColor: 'var(--minimap-slider-hover, rgba(128, 128, 128, 0.24))'
+    backgroundColor: 'var(--minimap-slider-hover)'
   }
 })
 

@@ -32,6 +32,8 @@
   --editor-active-line: rgba(15, 23, 42, 0.03);
   --editor-selection: rgba(61, 109, 242, 0.2);
   --editor-match: rgba(250, 204, 21, 0.25);
+  --minimap-slider: rgba(61, 109, 242, 0.18);
+  --minimap-slider-hover: rgba(61, 109, 242, 0.32);
   --find-match: rgba(250, 204, 21, 0.42);
   --find-match-border: rgba(202, 138, 4, 0.55);
   --find-current: #ff9632;
@@ -102,6 +104,8 @@
   --editor-active-line: rgba(255, 255, 255, 0.035);
   --editor-selection: rgba(111, 149, 255, 0.28);
   --editor-match: rgba(250, 204, 21, 0.18);
+  --minimap-slider: rgba(111, 149, 255, 0.24);
+  --minimap-slider-hover: rgba(111, 149, 255, 0.42);
   --find-match: rgba(250, 204, 21, 0.3);
   --find-match-border: rgba(250, 204, 21, 0.5);
   --find-current: #ff9632;
