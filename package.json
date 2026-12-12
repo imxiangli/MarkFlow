@@ -13,6 +13,7 @@
     "dev": "electron-vite dev",
     "start": "electron-vite preview",
     "build": "electron-vite build",
+    "notices": "node scripts/gen-notices.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "test:md": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tests/markdown.test.ts",
     "test:keys": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tests/shortcuts.test.ts",
