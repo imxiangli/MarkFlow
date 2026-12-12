@@ -405,6 +405,7 @@ export interface MarkFlowAPI {
   searchInFolder(root: string, query: string, options: SearchOptions & ScanOptions): Promise<SearchFileResult[]>
 
   openExternal(url: string): Promise<void>
+  readLegal(): Promise<{ license: string; notices: string }>
   showItemInFolder(path: string): void
   openPath(path: string): Promise<string>
   copyText(text: string): void

@@ -53,6 +53,7 @@ const api: MarkFlowAPI = {
   searchInFolder: (root, query, options) => ipcRenderer.invoke('mf:search', root, query, options),
 
   openExternal: (url) => ipcRenderer.invoke('mf:open-external', url),
+  readLegal: () => ipcRenderer.invoke('mf:read-legal'),
   showItemInFolder: (path) => ipcRenderer.send('mf:show-item-in-folder', path),
   openPath: (path) => ipcRenderer.invoke('mf:open-path', path),
   copyText: (text) => ipcRenderer.send('mf:copy-text', text),

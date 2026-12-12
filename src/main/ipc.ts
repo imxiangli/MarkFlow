@@ -330,6 +330,11 @@ export function registerIpc(): void {
     if (!/^(https?|mailto):/i.test(u)) throw new Error('Blocked URL scheme')
     await shell.openExternal(u)
   })
+  ipcMain.handle('mf:read-legal', async () => {
+    const read = (name: string) => fs.readFile(join(app.getAppPath(), name), 'utf8').catch(() => '')
+    const [license, notices] = await Promise.all([read('LICENSE'), read('THIRD_PARTY_NOTICES.md')])
+    return { license, notices }
+  })
   ipcMain.on('mf:show-item-in-folder', (_e, path: unknown) => {
     if (typeof path === 'string') shell.showItemInFolder(path)
   })

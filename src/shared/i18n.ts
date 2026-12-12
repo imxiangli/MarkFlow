@@ -104,6 +104,12 @@ const zh = {
 
   // app
   'app.tagline': '轻快的 Markdown 阅读与编辑器',
+  'about.copyright': '© 2026 MarkFlow，保留所有权利',
+  'about.licenseNote': '本软件仅限个人非商业使用，禁止商业售卖、付费分发或在营利环境中使用。',
+  'about.license': '许可协议',
+  'about.notices': '第三方开源声明',
+  'about.homepage': '项目主页',
+  'about.empty': '（未找到文件）',
   'welcome.start': '开始',
   'welcome.newFile': '新建文件',
   'welcome.openFile': '打开文件',
@@ -598,6 +604,12 @@ const en: Record<MessageKey, string> = {
   'common.untitled': 'Untitled',
 
   'app.tagline': 'A fast, friendly Markdown reader & editor',
+  'about.copyright': '© 2026 MarkFlow. All rights reserved.',
+  'about.licenseNote': 'For personal, non-commercial use only. Selling, paid redistribution, or use in for-profit settings is prohibited.',
+  'about.license': 'License',
+  'about.notices': 'Third-party notices',
+  'about.homepage': 'Project homepage',
+  'about.empty': '(file not found)',
   'welcome.start': 'Start',
   'welcome.newFile': 'New File',
   'welcome.openFile': 'Open File',

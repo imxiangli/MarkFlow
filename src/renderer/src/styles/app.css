@@ -1155,6 +1155,45 @@ body.resizing .sidebar-resizer {
   color: var(--text-faint);
   margin: 0 0 12px;
 }
+.modal.about.wide {
+  width: min(640px, calc(100vw - 48px));
+}
+.about-license {
+  font-size: 12px;
+  color: var(--text-faint);
+  margin: 10px 0;
+}
+.about-links {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 8px 0 12px;
+}
+.about-links button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 10px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12px;
+}
+.about-links button:hover {
+  background: var(--hover);
+}
+.about-doc {
+  text-align: left;
+  max-height: 280px;
+  overflow: auto;
+  font-size: 11px;
+  white-space: pre-wrap;
+  background: var(--hover);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+  user-select: text;
+}
 .about-small {
   color: var(--text-faint);
   font-size: 11.5px;
