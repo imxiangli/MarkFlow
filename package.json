@@ -7,7 +7,7 @@
   "author": {
     "name": "MarkFlow"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://github.com/imxiangli/MarkFlow",
   "scripts": {
     "dev": "electron-vite dev",
